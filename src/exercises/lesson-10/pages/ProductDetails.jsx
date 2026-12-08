@@ -1,13 +1,17 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
+import { paths } from '../routePaths.js';
 
 export default function ProductDetails({ products }) {
-  const id = null;
+  const { id } = useParams();
 
   const product = products.find((p) => p.id === id);
 
   return (
     <section>
-      <h2>Product Details</h2>``
+      <h2>Product Details</h2>
+      <p>
+        Route param <code>id</code>: <strong>{id}</strong>
+      </p>
       {product ? (
         <div
           style={{ border: '1px solid #ddd', borderRadius: 10, padding: 12 }}
@@ -28,7 +32,9 @@ export default function ProductDetails({ products }) {
           No product found for id: <code>{String(id)}</code>
         </p>
       )}
-      <div style={{ marginTop: 12 }}>Go Home</div>
+      <div style={{ marginTop: 12 }}>
+        <Link to={paths.home}>Go Home</Link>
+      </div>
     </section>
   );
 }
